@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamim Muhammad Rayeed — open nuclear engineering tools</title>
+<meta name="description" content="Open, validated nuclear engineering software: detector efficiency calibration, food irradiation dose optimisation, boron neutron capture therapy dose modelling. Built in Bangladesh, validated against OpenMC.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Tamim Muhammad Rayeed</a>
+    <a class="link" href="index.html" aria-current="page">Home</a>
+    <a class="link" href="tools.html">Tools</a>
+    <a class="link" href="projects.html">Projects</a>
+    <a class="link" href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="head">
+    <p class="kicker">Nuclear engineering &middot; University of Dhaka</p>
+    <h1>Open nuclear tools, validated against the codes that count.</h1>
+    <p class="lede">I build software that lets people without a vendor licence model their own
+    radiation problem &mdash; detector calibration, irradiation dose, portal monitor blind spots &mdash; and I
+    check every answer against OpenMC before I publish it.</p>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="thesis">
+        <p>The opening is access, not physics.</p>
+        <p>National laboratories already own radiation transport, and their codes are the reference this
+        work validates against. What does not exist is an open, deployable layer that lets a
+        resource-limited user &mdash; a newcomer regulator, a hospital, an irradiation facility, a young
+        reactor programme &mdash; model their own situation without buying a licence they cannot afford.</p>
+        <p>Bangladesh is bringing a VVER-1200 reactor online at Rooppur, with the training, analysis and
+        regulatory-support demand that follows. That is where I am aimed, deliberately starting with
+        advisory software rather than safety-critical control, because that is where the licensing wall
+        is lowest and a small team can actually ship.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>What is live</h2>
+      <p class="sub">Two tools are built and usable today. Both are open, and both were checked against an
+      independent reference before release.</p>
+      <div class="cards two">
+
+        <article class="card">
+          <div class="card-head">
+            <h3>GammaEff</h3>
+            <span class="chip live">Live</span>
+          </div>
+          <p>Full-energy-peak efficiency calibration for gamma detectors, as an open alternative to
+          vendor-locked commercial software. A Monte Carlo photon-transport core, a neural-network
+          surrogate for speed, and a web front end where every number traces back to a validated run.</p>
+          <div class="facts">
+            <span><b>vs OpenMC</b> 1.9% mean, 5.9% max</span>
+            <span><b>Speed-up</b> ~10&sup3;&ndash;10&#8308;&times;</span>
+          </div>
+          <p><a href="tools.html#gammaeff">How it was validated &rarr;</a></p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>IrradOpt</h3>
+            <span class="chip live">Live</span>
+          </div>
+          <p>Food irradiation dose optimisation: models cobalt-60 dose through stacked produce, encodes
+          the crop-specific dose window, and chooses the loading and dwell time that treats the most food
+          correctly per hour &mdash; reporting the spoilage averted in taka.</p>
+          <div class="facts">
+            <span><b>Crops</b> mango, potato, onion</span>
+            <span><b>Anchored to</b> BINA gamma irradiation centre</span>
+          </div>
+          <p><a href="tools.html#irradopt">How it was validated &rarr;</a></p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>How I keep claims honest</h2>
+      <p class="sub">Six working rules. Each one exists because something went wrong first.</p>
+      <ul class="clean">
+        <li><strong>Check the incumbent before the literature.</strong> The mature, mandated conventional
+        method is often invisible in papers. Find it first, then confine every claim to the regime where
+        it actually fails.</li>
+        <li><strong>Include the trivial baseline on day one.</strong> A simple scalar check once beat a
+        machine-learning pipeline outright &mdash; which re-aimed a whole project onto the cases the simple
+        check misses.</li>
+        <li><strong>Pre-register the go and pivot criteria.</strong> Written before the run, not after
+        the result.</li>
+        <li><strong>Re-derive a number before acting on it.</strong> If a decision rests on a
+        measurement, measure it again; if the justification collapses, stop and say so.</li>
+        <li><strong>Never publish a number that has not survived a clean re-run.</strong> A speed-up
+        figure that varied threefold across sessions is why this rule is written down.</li>
+        <li><strong>Validate against the trusted code; do not try to out-physics it.</strong> The
+        contribution is access, speed and integration &mdash; not better transport physics than the national
+        laboratories.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Where the work stands</h2>
+      <p class="sub">Thirteen tracked projects, each with a working directory and a written decision
+      record. Full detail on the <a href="projects.html">projects page</a>.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Result</th><th>Checked against</th><th>Agreement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GammaEff transport engine</td><td>OpenMC, 14 cases</td><td class="num">1.9% mean / 5.9% max</td></tr>
+            <tr><td>GammaEff surrogate model</td><td>Held-out engine runs</td><td class="num">1.9% median / 8.2% p95</td></tr>
+            <tr><td>GammaEff web interpolation</td><td>80 held-out Monte Carlo points</td><td class="num">0.45% median / 6.1% max</td></tr>
+            <tr><td>BNCT dose, phase 0</td><td>Textbook boron-10 dose constant</td><td class="num">0.27%</td></tr>
+            <tr><td>BNCT beam, phase 1</td><td>Published epithermal flux depth</td><td class="num">crossover at ~77 cm</td></tr>
+            <tr><td>CT abstention gate</td><td>Second independent segmenter</td><td class="num">failed, reported as failed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>&copy; 2026 Tamim Muhammad Rayeed</span>
+    <span>Dept. of Nuclear Engineering, University of Dhaka</span>
+    <a href="about.html">Contact</a>
+  </footer>
+</div>
+
+</body>
+</html>

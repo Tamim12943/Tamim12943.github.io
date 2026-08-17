@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — Tamim Muhammad Rayeed</title>
+<meta name="description" content="Tracked nuclear engineering projects: shipped tools, work in progress, projects in scoping, and one that failed and is reported as failed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Tamim Muhammad Rayeed</a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="tools.html">Tools</a>
+    <a class="link" href="projects.html" aria-current="page">Projects</a>
+    <a class="link" href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="head">
+    <p class="kicker">Tracked work &middot; state as of August 2026</p>
+    <h1>Projects</h1>
+    <p class="lede">Everything with a working directory and a written decision record, including the work
+    that is still in scoping and the one that failed. A portfolio that only lists successes is not
+    evidence of anything.</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Shipped</h2>
+      <p class="sub">Built, validated, and in front of users.</p>
+      <div class="cards two">
+        <article class="card">
+          <div class="card-head"><h3>GammaEff</h3><span class="chip live">Shipped</span></div>
+          <p>Open detector efficiency calibration: transport engine, learned surrogate, and a web tool
+          whose every answer traces to a validated Monte Carlo run.</p>
+          <div class="facts"><span><b>vs OpenMC</b> 1.9% mean</span><span><b>V&amp;V</b> 6/6</span></div>
+          <p><a href="tools.html#gammaeff">Detail &rarr;</a></p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>IrradOpt</h3><span class="chip live">Shipped</span></div>
+          <p>Food irradiation dose optimiser for the gamma irradiation centre being built at BINA.
+          Poster and working prototype both complete.</p>
+          <div class="facts"><span><b>Crops</b> 3</span><span><b>Output</b> throughput and taka</span></div>
+          <p><a href="tools.html#irradopt">Detail &rarr;</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>In progress</h2>
+      <p class="sub">Committed, with results already on the record.</p>
+      <div class="cards two">
+
+        <article class="card">
+          <div class="card-head"><h3>BNCT dose engine</h3><span class="chip build">Executing</span></div>
+          <p>Boron neutron capture therapy dose modelling, accelerated by machine learning and validated
+          in layers: textbook constant first, then reactor flux against published measurements, then a
+          head phantom showing the expected boron peak at about 1.7 cm depth.</p>
+          <div class="facts">
+            <span><b>Known-answer test</b> 0.27%</span>
+            <span><b>Tumour-to-healthy dose</b> 4.37</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Portal Frontier</h3><span class="chip build">Executing</span></div>
+          <p>Detectability frontier and alarm-threshold tuning for radiation portal monitors, aimed at
+          operators who need to justify their thresholds against their own local cargo. Every parameter
+          traces to a published standard rather than an assumption.</p>
+          <div class="facts">
+            <span><b>False-alarm basis</b> 1 in 1000, ANSI N42.35</span>
+            <span><b>Beachhead</b> Chittagong</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Fuel loading verifier</h3><span class="chip build">Executing</span></div>
+          <p>Detects and localises subtle fuel-loading and enrichment errors in a VVER-1200 core from
+          sparse startup signals &mdash; bounded to the regime where the conventional startup flux-map
+          tolerance check fails. Anchored to the reactor type being commissioned at Rooppur.</p>
+          <div class="facts">
+            <span><b>Core</b> 163 assemblies</span>
+            <span><b>Deliverables</b> paper, tool, open dataset</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Nuclear AI Challenge 2026</h3><span class="chip build">Executing</span></div>
+          <p>A competition for junior students in my own department: train a fast surrogate for a
+          microreactor's multiplication factor, then use it for inverse design, with every finalist
+          submission independently re-verified in OpenMC. No simulation software or graphics card needed
+          to enter.</p>
+          <div class="facts">
+            <span><b>Cohort</b> ~20&ndash;25 students</span>
+            <span><b>Verification list</b> 23 items</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>In scoping</h2>
+      <p class="sub">Not committed. Each is gated on one cheap test that decides whether it proceeds.</p>
+      <div class="cards two">
+        <article class="card">
+          <div class="card-head"><h3>Mutagen signatures</h3><span class="chip scope">Scoping</span></div>
+          <p>A mutational-signature framework for plant mutation breeding &mdash; the catalogue idea from
+          cancer genomics, rebuilt for crops, testing whether radiation quality quantitatively predicts
+          the mutation spectrum. Tiered so the floor result stands even if the headline hypothesis
+          fails.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Delta isotopes</h3><span class="chip scope">Scoping</span></div>
+          <p>Isotope-constrained machine learning for groundwater in the Ganges-Brahmaputra-Meghna delta,
+          using scarce isotope measurements as physical labels for abundant water-chemistry data. Blocked
+          on a single question: do enough public isotope records exist?</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reported as failed</h2>
+      <p class="sub">Listed deliberately.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head"><h3>CT super-resolution safety gate</h3><span class="chip hold">Negative result</span></div>
+          <p>A neural network that restores through-plane detail in thick-slice computed tomography, plus
+          a safety gate meant to abstain and hand back the original image whenever the restoration looked
+          untrustworthy &mdash; without needing ground truth to make that call.</p>
+          <p>The gate held up through repeated random seeds, a checkpoint declared in advance, and a
+          prospective rerun. It then failed against a second, independently trained segmentation model:
+          one breach of the core safety condition and 23 fallbacks out of 27 against a limit of 21 set
+          beforehand. A leakage-aware re-split confirmed it.</p>
+          <p><strong>The headline is the negative result and it stays that way.</strong> Declaring the
+          limit before the test is what makes the failure informative rather than embarrassing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Also ongoing</h2>
+      <ul class="clean">
+        <li><strong>Bangladesh Youth Nuclear Congress.</strong> Building the official website for a new
+        youth nuclear organisation, which also organises the innovation competition IrradOpt was entered
+        into.</li>
+        <li><strong>Teaching.</strong> A working session on artificial intelligence in nuclear
+        engineering &mdash; automation, agents, and staying in charge of them &mdash; taught to peers and
+        juniors using these projects as the worked examples.</li>
+        <li><strong>Instrumentation lab.</strong> Seven microcontroller experiments for the nuclear
+        electronics and instrumentation course, built on a scripted command-line toolchain.</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>&copy; 2026 Tamim Muhammad Rayeed</span>
+    <span>Dept. of Nuclear Engineering, University of Dhaka</span>
+    <a href="about.html">Contact</a>
+  </footer>
+</div>
+
+</body>
+</html>
